@@ -1,0 +1,25 @@
+sudo apt install net-tools -y
+
+sudo nano /etc/netplan/50-cloud-init.yaml
+
+sudo apt install openvswitch-switch -y
+
+sudo ovs-vsctl add-br br0
+
+sudo ovs-vsctl add-port br0 enp0s8
+
+sudo ip addr flush dev enp0s8
+sudo ip addr add 192.168.100.11/24 dev br0
+sudo ip link set br0 up
+
+sudo netplan apply
+
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+
+docker run -d --name db \
+  -e POSTGRES_PASSWORD=secret \
+  -e POSTGRES_USER=appuser \
+  -e POSTGRES_DB=appdb \
+  -p 5432:5432 \
+  postgres:15
