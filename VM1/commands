@@ -18,8 +18,8 @@ curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER
 
 
-git clone VM1_repo_url
-cd VM1/app
+git clone https://github.com/victorgearhead/MicroService-Handling-VMs.git
+cd MicroService-Handling-VMs/VM1/app
 docker build --builder default -t api-service .
 docker run -d --name api -p 8000:8000 api-service
 
